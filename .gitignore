@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.wav
+*.onnx*
+eval/results*.json
+.venv/

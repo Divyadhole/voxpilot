@@ -1,0 +1,22 @@
+[
+ {"id": 1, "task": "Log in with username standard_user and password secret_sauce", "start": "https://www.saucedemo.com", "check": {"url": "inventory.html"}},
+ {"id": 2, "task": "Log in as standard_user / secret_sauce and add the Sauce Labs Backpack to the cart", "start": "https://www.saucedemo.com", "check": {"text": "Remove"}},
+ {"id": 3, "task": "Log in as standard_user / secret_sauce, sort products by price low to high", "start": "https://www.saucedemo.com", "check": {"text": "Sauce Labs Onesie"}},
+ {"id": 4, "task": "Log in as standard_user / secret_sauce, add the Bike Light to the cart and open the cart", "start": "https://www.saucedemo.com", "check": {"url": "cart.html"}},
+ {"id": 5, "task": "Log in as standard_user / secret_sauce, buy the Bolt T-Shirt, checkout with name Test User zip 10001, and finish the order", "start": "https://www.saucedemo.com", "check": {"text": "Thank you for your order"}},
+ {"id": 6, "task": "Log in with username tomsmith and password SuperSecretPassword!", "start": "https://the-internet.herokuapp.com/login", "check": {"text": "You logged into a secure area"}},
+ {"id": 7, "task": "Check the first checkbox", "start": "https://the-internet.herokuapp.com/checkboxes", "check": {"js": "document.querySelectorAll('input[type=checkbox]')[0].checked"}},
+ {"id": 8, "task": "Select Option 2 in the dropdown", "start": "https://the-internet.herokuapp.com/dropdown", "check": {"js": "document.querySelector('#dropdown').value === '2'"}},
+ {"id": 9, "task": "Add 3 elements using the Add Element button", "start": "https://the-internet.herokuapp.com/add_remove_elements/", "check": {"js": "document.querySelectorAll('.added-manually').length === 3"}},
+ {"id": 10, "task": "Click Start and wait until the hidden text appears, then tell me what it says", "start": "https://the-internet.herokuapp.com/dynamic_loading/1", "check": {"summary": "Hello World"}},
+ {"id": 11, "task": "Add a todo 'buy milk' and a todo 'call mom'", "start": "https://demo.playwright.dev/todomvc/", "check": {"text": "2 items left"}},
+ {"id": 12, "task": "Add a todo 'write report', then mark it as completed", "start": "https://demo.playwright.dev/todomvc/", "check": {"text": "0 items left"}},
+ {"id": 13, "task": "Find the price of the book 'A Light in the Attic'", "start": "https://books.toscrape.com", "check": {"summary": "51.77"}},
+ {"id": 14, "task": "Open the Poetry category and tell me how many books it has", "start": "https://books.toscrape.com", "check": {"summary": "19"}},
+ {"id": 15, "task": "Go to page 2 of the book catalogue", "start": "https://books.toscrape.com", "check": {"url": "page-2"}},
+ {"id": 16, "task": "Show quotes tagged 'love'", "start": "https://quotes.toscrape.com", "check": {"url": "/tag/love"}},
+ {"id": 17, "task": "Find who said 'The world as we have created it is a process of our thinking'", "start": "https://quotes.toscrape.com", "check": {"summary": "Einstein"}},
+ {"id": 18, "task": "Fill the text box form with name Jane Doe and email jane@example.com and submit", "start": "https://demoqa.com/text-box", "check": {"text": "jane@example.com"}},
+ {"id": 19, "task": "Search Wikipedia for 'Playwright software' and open the article", "start": "https://en.wikipedia.org", "check": {"url": "Playwright"}},
+ {"id": 20, "task": "Search Hacker News front page and tell me the title of the top story", "start": "https://news.ycombinator.com", "check": {"summary_nonempty": true}}
+]
