@@ -3,7 +3,7 @@
 Speak a task → the agent drives a real browser → it speaks back the result.
 
 ```
- mic ──► Whisper (STT) ──► Claude planner (tool-calling loop) ──► async Playwright executor
+ mic ──► Whisper (STT) ──► LLM planner (tool-calling loop) ──► async Playwright executor
                                    ▲                                      │
                                    └──────── page observation ◄───────────┘
                                                    │ done(summary)
@@ -16,8 +16,15 @@ Speak a task → the agent drives a real browser → it speaks back the result.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
-cp .env.example .env   # add ANTHROPIC_API_KEY (+ ELEVENLABS_API_KEY, or install piper-tts)
+cp .env.example .env   # add LLM_API_KEY (free Gemini key) (+ ELEVENLABS_API_KEY, or install piper-tts)
 ```
+
+## LLM providers (all OpenAI-compatible)
+| Provider | Cost | LLM_BASE_URL | MODEL |
+|---|---|---|---|
+| Gemini | free tier | https://generativelanguage.googleapis.com/v1beta/openai/ | gemini-2.5-flash |
+| Groq | free tier | https://api.groq.com/openai/v1 | llama-3.3-70b-versatile |
+| Ollama | free, local | http://localhost:11434/v1 | qwen2.5:7b |
 
 ## Run
 ```bash

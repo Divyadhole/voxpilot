@@ -36,13 +36,13 @@ async def main(ids, out):
             r = await asyncio.wait_for(run_task(t["task"], b, start_url=t["start"]), timeout=180)
             ok = await check(b, r, t["check"])
         except Exception as e:
-            r = {"summary": "", "success": False, "steps": 0, "trace": [], "latency": 180.0, "llm_time": 0, "error": type(e).__name__}
+            r = {"summary": "", "success": False, "steps": 0, "trace": [], "latency": 180.0, "llm_time": 0, "error": f"{type(e).__name__}: {str(e)[:150]}"}
             ok = False
         finally:
             await b.close()
         row = {"id": t["id"], "task": t["task"], "ok": ok, "failure": classify(r, ok), **{k: r[k] for k in ("latency", "llm_time", "steps", "summary")}}
         rows.append(row)
-        print(f"[{'PASS' if ok else 'FAIL'}] #{t['id']:>2} {r['latency']:6.1f}s {r['steps']:>2} steps  {row['failure'] or ''}  {t['task'][:60]}")
+        print(f"[{'PASS' if ok else 'FAIL'}] #{t['id']:>2} {r['latency']:6.1f}s {r['steps']:>2} steps  {row['failure'] or ''} {r.get('error') or ''}  {t['task'][:60]}")
     lat = [r["latency"] for r in rows]
     summary = {
         "n": len(rows), "success_rate": round(sum(r["ok"] for r in rows) / len(rows), 3),

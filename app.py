@@ -13,7 +13,7 @@ def handle(audio, text):
     return r["transcript"], r["summary"], r.get("audio"), steps, stats
 
 with gr.Blocks(title="VoxPilot") as demo:
-    gr.Markdown("# VoxPilot — voice-controlled browser agent\nSpeak a task (or type one). Whisper → Claude planner → Playwright → TTS.")
+    gr.Markdown("# VoxPilot — voice-controlled browser agent\nSpeak a task (or type one). Whisper → LLM planner → Playwright → TTS.")
     with gr.Row():
         mic = gr.Audio(sources=["microphone"], type="filepath", label="Speak your task")
         txt = gr.Textbox(label="…or type it", placeholder="Log into saucedemo.com as standard_user and add the backpack to the cart")
