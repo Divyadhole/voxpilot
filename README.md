@@ -22,7 +22,7 @@ cp .env.example .env   # add LLM_API_KEY (free Gemini key) (+ ELEVENLABS_API_KEY
 ## LLM providers (all OpenAI-compatible)
 | Provider | Cost | LLM_BASE_URL | MODEL |
 |---|---|---|---|
-| Gemini | free tier | https://generativelanguage.googleapis.com/v1beta/openai/ | gemini-2.5-flash |
+| Gemini | free tier | https://generativelanguage.googleapis.com/v1beta/openai/ | gemini-3.5-flash-lite |
 | Groq | free tier | https://api.groq.com/openai/v1 | llama-3.3-70b-versatile |
 | Ollama | free, local | http://localhost:11434/v1 | qwen2.5:7b |
 
@@ -45,9 +45,13 @@ Tasks run on public practice sites (saucedemo, the-internet, TodoMVC, books/quot
 ## Results
 | Metric | Value |
 |---|---|
-| Success rate | _fill in_ |
-| P50 latency | _fill in_ |
-| P95 latency | _fill in_ |
+| Success rate | 0.85 (17/20, agent must finish on its own) |
+| P50 latency | 3.7 s |
+| P95 latency | 113 s |
+| Mean steps | 5.0 |
+| Failures | 3 × max_steps (long checkout, cart navigation, dynamic wait) |
+
+Model: gemini-3.5-flash-lite (free tier), 2026-12-09.
 
 ## Deploy (HF Spaces)
 Create a Gradio Space, push this repo, add `ANTHROPIC_API_KEY` as a secret, and add a `packages.txt`/Dockerfile that runs `playwright install --with-deps chromium`. A Docker Space is the most reliable for Playwright.

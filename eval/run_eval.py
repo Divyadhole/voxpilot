@@ -34,19 +34,21 @@ async def main(ids, out):
         b = await Browser().start()
         try:
             r = await asyncio.wait_for(run_task(t["task"], b, start_url=t["start"]), timeout=180)
-            ok = await check(b, r, t["check"])
+            state_ok = await check(b, r, t["check"])
+            ok = state_ok and r.get("error") != "max_steps"  # must finish on its own, not just end in the right state
         except Exception as e:
             r = {"summary": "", "success": False, "steps": 0, "trace": [], "latency": 180.0, "llm_time": 0, "error": f"{type(e).__name__}: {str(e)[:150]}"}
-            ok = False
+            ok = state_ok = False
         finally:
             await b.close()
-        row = {"id": t["id"], "task": t["task"], "ok": ok, "failure": classify(r, ok), **{k: r[k] for k in ("latency", "llm_time", "steps", "summary")}}
+        row = {"id": t["id"], "task": t["task"], "ok": ok, "state_ok": state_ok, "failure": classify(r, ok), **{k: r[k] for k in ("latency", "llm_time", "steps", "summary")}}
         rows.append(row)
         print(f"[{'PASS' if ok else 'FAIL'}] #{t['id']:>2} {r['latency']:6.1f}s {r['steps']:>2} steps  {row['failure'] or ''} {r.get('error') or ''}  {t['task'][:60]}")
     lat = [r["latency"] for r in rows]
     summary = {
         "n": len(rows), "success_rate": round(sum(r["ok"] for r in rows) / len(rows), 3),
         "latency_p50_s": round(pct(lat, 50), 2), "latency_p95_s": round(pct(lat, 95), 2),
+        "state_success_rate": round(sum(r["state_ok"] for r in rows) / len(rows), 3),
         "mean_steps": round(statistics.mean(r["steps"] for r in rows), 1),
         "failure_taxonomy": dict(Counter(r["failure"] for r in rows if r["failure"])),
         "timestamp": time.strftime("%Y-%m-%d %H:%M"),

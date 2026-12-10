@@ -8,7 +8,7 @@ SNAPSHOT_JS = """
     .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
   return els.slice(0, 150).map((e, i) => {
     e.setAttribute('data-agent-id', i);
-    const label = (e.innerText || e.value || e.placeholder || e.getAttribute('aria-label') || e.name || e.id || '').trim().slice(0, 80);
+    const label = (e.innerText || e.value || e.placeholder || e.getAttribute('aria-label') || e.getAttribute('data-test') || e.name || e.id || e.className || e.getAttribute('href') || '').toString().trim().slice(0, 80);
     const type = e.type ? `[${e.type}]` : '';
     return `${i}: <${e.tagName.toLowerCase()}${type}> ${label}`;
   }).join('\\n');
